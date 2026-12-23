@@ -1,0 +1,17 @@
+name: Render reel
+on: workflow_dispatch
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: unzip -o fajr-reel.zip -d reel
+      - run: npm ci && npm run render
+        working-directory: reel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: reel/out/reel.mp4
